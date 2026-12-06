@@ -32,6 +32,7 @@ for _, plugin in ipairs {
   'formatting',
   'completion',
   'treesitter',
+  'markdown', -- render-markdown.nvim
   -- Optional kickstart examples (uncomment to try):
   -- 'kickstart.plugins.debug',       -- debugger (DAP)
   -- 'kickstart.plugins.indent_line', -- indentation guides
