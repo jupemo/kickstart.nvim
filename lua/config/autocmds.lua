@@ -7,6 +7,16 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   callback = function() vim.hl.on_yank() end,
 })
 
+-- Reload buffers changed outside Neovim (e.g. by an agent, formatter or git) so the LSP sees the real file.
+-- `autoread` alone does nothing until something runs `:checktime`.
+vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'CursorHold', 'TermClose', 'TermLeave' }, {
+  desc = 'Reload files changed outside Neovim',
+  group = vim.api.nvim_create_augroup('user-checktime', { clear = true }),
+  callback = function()
+    if vim.o.buftype ~= 'nofile' then vim.cmd 'checktime' end
+  end,
+})
+
 -- Build steps for plugins that need one after install/update (`:help vim.pack-events`).
 -- Must be registered before the plugins are added.
 local function run_build(name, cmd, cwd)
